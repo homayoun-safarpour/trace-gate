@@ -1,18 +1,13 @@
 # trace-gate
 
-**Unit tests pass while your agent starts calling forbidden tools, because pytest never reads the recorded run.**
+trace-gate checks the recorded run of an AI agent in CI: it fails the job when the run calls a forbidden tool or scores worse than a baseline that a person approved (exit 0 or 2).
 
-[![CI](https://github.com/homayoun-safarpour/trace-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/homayoun-safarpour/trace-gate/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
+## Try it in one minute
 
-Agent evaluation: fail CI when a recorded agent run calls a forbidden tool or its score regresses against a reviewed baseline (exit 0 or 2).
-
-trace-gate is a small command-line check that reads the recorded run of an AI agent (its messages and tool calls) and compares it with a run that a person has already approved. We built it because a test suite checks the code of an agent, whereas the failures we care about appear in what the agent did during a run, such as calling a tool that the rules forbid. Given a rubric and a frozen baseline, trace-gate blocks any run that called a forbidden tool, scores the rest with fixed rules, keeps the sha256 fingerprint of the rubric beside the stored score, and returns exit 0 or 2, so that a CI job or an agent loop can stop a change that makes the agent worse.
+It is not on PyPI yet, so install from GitHub. The clone also gives you the example files. Python 3.10 or later.
 
 ```bash
-git clone https://github.com/homayoun-safarpour/trace-gate
-cd trace-gate && pip install -e .
+git clone https://github.com/homayoun-safarpour/trace-gate && cd trace-gate && pip install -e .
 trace-gate check examples/trajectories/support_regress.json --rubric examples/rubric.json --baseline examples/baselines/support_v1.json
 ```
 
@@ -24,11 +19,7 @@ verdict: POLICY_VIOLATION
 
 That command exits 2. The same check on `examples/trajectories/support_good.json` exits 0.
 
-![Demo: trace-gate blocks an agent run that called a forbidden tool with exit 2 and passes the approved run with exit 0](docs/demo.svg)
-
-[How it works](#how-it-works) · [Results](#what-each-result-means) · [Limits](#limits) · [Interview pack](docs/INTERVIEW.md) · [Cite](#citation) · Part of [a small open stack for checking AI agents and their judges](https://homayoun-safarpour.github.io)
-
-## Use it in GitHub Actions
+## Use it in CI
 
 Add one step to a workflow. The job fails when the run breaks the rubric or is worse than the baseline, and the verdict appears in the job summary.
 
@@ -42,6 +33,26 @@ Add one step to a workflow. The job fails when the run breaks the rubric or is w
 ```
 
 The step has two outputs, `verdict` and `exit-code`. Pin a release tag or a commit SHA in place of `main` once a build depends on it. This repository tests the Action on every push: the approved example run must pass, and the run that calls a forbidden tool must be blocked.
+
+[![CI](https://github.com/homayoun-safarpour/trace-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/homayoun-safarpour/trace-gate/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+![Demo: trace-gate blocks an agent run that called a forbidden tool with exit 2 and passes the approved run with exit 0](docs/demo.svg)
+
+[How it works](#how-it-works) · [Results](#what-each-result-means) · [Limits](#limits) · [Interview pack](docs/INTERVIEW.md) · [Cite](#citation) · Part of [a small open stack for checking AI agents and their judges](https://homayoun-safarpour.github.io)
+
+## What it is
+
+**Unit tests pass while your agent starts calling forbidden tools, because pytest never reads the recorded run.**
+
+trace-gate is a small command-line check that reads the recorded run of an AI agent (its messages and tool calls) and compares it with a run that a person has already approved. We built it because a test suite checks the code of an agent, whereas the failures we care about appear in what the agent did during a run, such as calling a tool that the rules forbid. Given a rubric and a frozen baseline, trace-gate blocks any run that called a forbidden tool, scores the rest with fixed rules, keeps the sha256 fingerprint of the rubric beside the stored score, and returns exit 0 or 2, so that a CI job or an agent loop can stop a change that makes the agent worse.
+
+Agent evaluation: fail CI when a recorded agent run calls a forbidden tool or its score regresses against a reviewed baseline (exit 0 or 2).
+
+## Install
+
+The package is not on PyPI yet. `pip install git+https://github.com/homayoun-safarpour/trace-gate` is the other way to install it. Its PyPI name will be `agent-trace-gate`, because PyPI counts `trace-gate` as the same name as an existing project. In Python code the package is imported as `trace_gate`. Version 0.2.0 changes are in [`docs/RELEASE_NOTES_0.2.0.md`](docs/RELEASE_NOTES_0.2.0.md).
 
 ## What each result means
 
@@ -74,8 +85,6 @@ A `PASS` shows that the recorded tool use matches the reviewed rubric and has no
 | Your traces are OpenInference OTLP JSON exports | Yes, offline, with one coverage declaration per export. See [`docs/OTEL_ADAPTER.md`](docs/OTEL_ADAPTER.md) |
 | Your traces are in another OpenTelemetry or Jaeger format | Not directly. Convert them to JSON first |
 | You need to stop a tool call while the agent is running | No. This checks recorded runs after the fact |
-
-The package is not on PyPI yet. `pip install git+https://github.com/homayoun-safarpour/trace-gate` is the other way to install it. Its PyPI name will be `agent-trace-gate`, because PyPI counts `trace-gate` as the same name as an existing project. In Python code the package is imported as `trace_gate`. Version 0.2.0 changes are in [`docs/RELEASE_NOTES_0.2.0.md`](docs/RELEASE_NOTES_0.2.0.md).
 
 ## The problem
 
