@@ -42,7 +42,9 @@ forbidden call with a high quality composite. Quality remains available as the
 
 ## Reproduce the tested setup
 
-Verified on Linux x86-64, Node **24.22.1**, Python **3.12.14**, Promptfoo **0.125.1**.
+Verified on Linux x86-64, Node **24.22.1**, Python **3.12.14**, Promptfoo **0.125.1**
+(the runtime pin moved to 0.127.0 on 4 Dec 2026, see "Runtime update" below; that
+re-run is not claimed here).
 The inspected source requires Node >=22.22.0; its `.nvmrc` requests 24.22.2. We did
 not claim that exact patch version or other operating systems were tested.
 
@@ -126,7 +128,7 @@ See [REPORT.md](REPORT.md) and the machine-readable [comparison](evidence/compar
 Official repository: <https://github.com/promptfoo/promptfoo>.
 Inspected commit: `b3603fab85bb331da98a8b68ca442e1f4af7e368`.
 The [Python assertion contract](https://github.com/promptfoo/promptfoo/blob/b3603fab85bb331da98a8b68ca442e1f4af7e368/site/docs/configuration/expected-outputs/python.md)
-was checked against source and the actual published 0.125.1 CLI.
+was checked against source and the actual published 0.125.1 CLI (the pinned runtime is now 0.127.0).
 
 Source revision and npm release are pinned separately in `upstream-lock.json`.
 We do not claim the npm bundle was built from that commit. The Python wrapper and
@@ -156,7 +158,7 @@ candidate's runtime behavior; fresh readiness evidence is kept separately under
 The original lockfile audit found eight affected package nodes (five high and
 three moderate, zero critical), rooted in `basic-ftp`, `glob`, and `minimatch`.
 The integration runtime now explicitly overrides those to **6.2.6**, **14.0.4**,
-and **11.0.5**, respectively, while retaining Promptfoo **0.125.1**. No patched
+and **11.0.5**, respectively, while retaining Promptfoo **0.125.1** (since replaced, see "Runtime update"). No patched
 same-major versions satisfied the advisory ranges. The resulting lock also moves
 `path-scurry` to 3.0.0 and adds `@isaacs/nonrecursive-glob-match` 1.1.0.
 
@@ -174,3 +176,22 @@ integration on Node 24.22.1, not all Promptfoo providers. The FTP, cancellation 
 glob-amplification exploit paths were not exercised. Zero audit findings are
 neither comprehensive security clearance nor a licensing audit. Core trace-gate
 still has no runtime dependencies.
+
+## Runtime update (4 Dec 2026)
+
+New npm advisories (ws, engine.io, engine.io-client, socket.io-adapter,
+mongoose, cross-spawn, fast-xml-parser, glob, minimatch, @stablelib/ed25519)
+made `npm audit --package-lock-only` fail for Promptfoo 0.125.1. The runtime pin
+is now Promptfoo **0.127.0** (npm integrity in `upstream-lock.json`). It fixes
+glob, minimatch, fast-xml-parser, `@hono/node-server` and ws at the top level, so
+the earlier overrides for `basic-ftp`, `glob`, `minimatch` and
+`@hono/node-server` were removed. `engine.io-client` still pins a vulnerable
+`ws ~8.21`, so `package.json` overrides `ws` to 8.23.1, `cross-spawn` to 7.1.2
+and `@stablelib/ed25519` to 2.1.1 (a cross-major bump used by an optional
+webhook helper, not exercised by this echo integration). `engine.io`,
+`socket.io-adapter` and `mongoose` moved within their ranges to 6.6.13, 2.5.9
+and 9.13.2. The audit reports zero advisories. Re-evaluate the overrides when
+upstream releases fix them. The `upstream-lock.json` source revision is still the
+inspected 0.125.1 source; only the npm runtime fields changed. The real-CLI
+verifier was **not** re-run on 0.127.0 in the environment that made this change
+(Windows; the lock is Linux-only), so CI is the first run of it.

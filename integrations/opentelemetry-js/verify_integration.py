@@ -192,8 +192,12 @@ def main():
         result = subprocess.run(
             [node, str(HERE / "generate.cjs"), str(args.runtime_root.resolve()), str(fixtures)],
             env={"PATH": os.environ.get("PATH", ""), "HOME": str(work), "LANG": "C.UTF-8"},
-            cwd=work, text=True, capture_output=True, timeout=60, check=True,
+            cwd=work, text=True, capture_output=True, timeout=60, check=False,
         )
+        if result.returncode != 0:
+            sys.stderr.write(result.stdout + result.stderr)
+            raise subprocess.CalledProcessError(
+                result.returncode, result.args, result.stdout, result.stderr)
         (evidence / "generator.log").write_text(result.stdout + result.stderr)
         shutil.copytree(fixtures, evidence / "generated", dirs_exist_ok=True)
         report = verify(fixtures, evidence)

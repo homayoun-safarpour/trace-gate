@@ -21,7 +21,7 @@ from pathlib import Path
 import trace_gate
 
 HERE = Path(__file__).resolve().parent
-VERSION = "0.125.1"
+VERSION = "0.127.0"
 
 
 def run_eval(cli, config, expected, destination, label):

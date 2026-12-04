@@ -1,14 +1,11 @@
 {
   "dependencies": {
     "@libsql/linux-x64-gnu": "0.5.29",
-    "promptfoo": "0.125.1"
+    "promptfoo": "0.127.0"
   },
   "overrides": {
-    "basic-ftp": "6.2.6",
-    "glob": "14.0.4",
-    "minimatch": "11.0.5",
-    "promptfoo": {
-      "@hono/node-server": "2.1.6"
-    }
+    "@stablelib/ed25519": "2.1.1",
+    "cross-spawn": "7.1.2",
+    "ws": "8.23.1"
   }
 }
