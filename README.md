@@ -4,10 +4,13 @@ trace-gate checks the recorded run of an AI agent in CI: it fails the job when t
 
 ## Try it in one minute
 
-It is not on PyPI yet, so install from GitHub. The clone also gives you the example files. Python 3.10 or later.
+Use Python 3.10 or later. Run each line in order and stop if a setup command fails. Cloning the repository gives you both example files.
 
 ```bash
-git clone https://github.com/homayoun-safarpour/trace-gate && cd trace-gate && pip install -e .
+git clone https://github.com/homayoun-safarpour/trace-gate
+cd trace-gate
+python -m pip install -e .
+trace-gate check examples/trajectories/support_good.json --rubric examples/rubric.json --baseline examples/baselines/support_v1.json
 trace-gate check examples/trajectories/support_regress.json --rubric examples/rubric.json --baseline examples/baselines/support_v1.json
 ```
 
@@ -17,7 +20,7 @@ verdict: POLICY_VIOLATION
   support-agent-good: POLICY_VIOLATION forbidden_tools_used=['delete_order'] (forbidden_tools=0.5000; tolerance does not apply)
 ```
 
-That command exits 2. The same check on `examples/trajectories/support_good.json` exits 0.
+The approved run prints `PASS` and exits 0. The run that called a forbidden tool prints `POLICY_VIOLATION` and exits 2.
 
 ## Use it in CI
 
