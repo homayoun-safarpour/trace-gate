@@ -13,11 +13,10 @@ const output = path.resolve(outputArgument);
 const req = createRequire(path.join(runtime, 'package.json'));
 const hash = (bytes) => crypto.createHash('sha256').update(bytes).digest('hex');
 const expected = {
-  '@opentelemetry/api': '1.9.1',
-  '@opentelemetry/sdk-trace-base': '2.12.1',
-  '@opentelemetry/sdk-trace': '2.12.1',
-  '@opentelemetry/resources': '2.12.1',
-  '@opentelemetry/otlp-transformer': '0.223.1',
+  '@opentelemetry/api': '1.10.0',
+  '@opentelemetry/sdk-trace': '3.1.2',
+  '@opentelemetry/resources': '3.1.2',
+  '@opentelemetry/otlp-transformer': '0.301.2',
 };
 const lockBytes = fs.readFileSync(path.join(runtime, 'package-lock.json'));
 const lock = JSON.parse(lockBytes);
@@ -36,8 +35,8 @@ for (const [name, version] of Object.entries(expected)) {
     entry_sha256: hash(fs.readFileSync(entry)),
   };
 }
-const { BasicTracerProvider, SimpleSpanProcessor, InMemorySpanExporter, AlwaysOnSampler }
-  = req('@opentelemetry/sdk-trace-base');
+const { TracerProvider, SimpleSpanProcessor, InMemorySpanExporter, AlwaysOnSampler }
+  = req('@opentelemetry/sdk-trace');
 const { ROOT_CONTEXT, trace, SpanStatusCode } = req('@opentelemetry/api');
 const { resourceFromAttributes } = req('@opentelemetry/resources');
 const { JsonTraceSerializer } = req('@opentelemetry/otlp-transformer');
@@ -47,14 +46,14 @@ const time = (offset) => [1700000000, offset];
 async function generate(scenario) {
   let nextId = 0;
   const exporter = new InMemorySpanExporter();
-  const provider = new BasicTracerProvider({
+  const provider = new TracerProvider({
     sampler: new AlwaysOnSampler(),
     resource: resourceFromAttributes({ 'service.name': 'trace-gate-synthetic',
       'synthetic.secret': 'SYNTHETIC_PAYLOAD_RESOURCE' }),
     idGenerator: { generateTraceId: () => '1'.repeat(32),
       generateSpanId: () => (++nextId).toString(16).padStart(16, '0') },
     spanLimits: { attributeCountLimit: 16 },
-    spanProcessors: [new SimpleSpanProcessor(exporter)],
+    spanProcessors: [new SimpleSpanProcessor({ exporter })],
   });
   try {
     const tracer = provider.getTracer('trace-gate-offline-fixture', '1.0');

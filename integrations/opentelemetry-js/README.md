@@ -7,8 +7,9 @@ exporter, register global instrumentation, contact a collector or call a model.
 
 ## What this establishes
 
-The checked runtime is Node 24.22.1, OpenTelemetry API 1.9.1, SDK/resource packages
-2.12.1 and OTLP transformer 0.223.1. The generator checks those installed versions
+The checked runtime is Node 24.22.1, OpenTelemetry API 1.10.0, SDK trace/resource packages
+3.1.2 and OTLP transformer 0.301.2 (the 3.x SDK merged `sdk-trace-base` into
+`sdk-trace`; `BasicTracerProvider` is now `TracerProvider`). The generator checks those installed versions
 against the existing npm lockfile before loading them. Its provenance record
 contains the lock hash, package versions, declared registry integrity values,
 entry-module hashes, generator hash and exact serialized fixture hashes.
