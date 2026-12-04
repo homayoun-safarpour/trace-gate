@@ -20,7 +20,7 @@ verdict: POLICY_VIOLATION
   support-agent-good: POLICY_VIOLATION forbidden_tools_used=['delete_order'] (forbidden_tools=0.5000; tolerance does not apply)
 ```
 
-The approved run prints `PASS` and exits 0. The run that called a forbidden tool prints `POLICY_VIOLATION` and exits 2.
+That command exits 2. The preceding check on the approved example exits 0.
 
 ## Use it in CI
 
