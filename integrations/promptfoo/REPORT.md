@@ -7,7 +7,7 @@
 
 ## Result
 
-The trace-gate candidate works through the real Promptfoo 0.125.1 external Python
+The trace-gate candidate works through the real Promptfoo 0.125.1 (tested; the pinned runtime is now 0.127.0, see README) external Python
 assertion interface. The complete-suite envelope preserves exact case coverage,
 matching rubric fingerprints, quality floors and forbidden-tool vetoes.
 
