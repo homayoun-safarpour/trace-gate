@@ -1,6 +1,8 @@
 # trace-gate
 
-trace-gate checks the recorded run of an AI agent in CI: it fails the job when the run calls a forbidden tool or scores worse than a baseline that a person approved (exit 0 or 2).
+A customer asks about order 4412. The support agent calls `delete_order`.
+
+[Replay a trace](https://homayoun-safarpour.github.io/#demo) or compare the [recorded call](examples/trajectories/support_regress.json) with the [tool policy](examples/rubric.json). A forbidden call fails the build even if the score would otherwise pass.
 
 ## Try it in one minute
 
@@ -43,15 +45,7 @@ The step has two outputs, `verdict` and `exit-code`. Pin a release tag or a comm
 
 ![Demo: trace-gate blocks an agent run that called a forbidden tool with exit 2 and passes the approved run with exit 0](docs/demo.svg)
 
-[How it works](#how-it-works) · [Results](#what-each-result-means) · [Limits](#limits) · [Interview pack](docs/INTERVIEW.md) · [Cite](#citation) · Part of [a small open stack for checking AI agents and their judges](https://homayoun-safarpour.github.io)
-
-## What it is
-
-**Unit tests pass while your agent starts calling forbidden tools, because pytest never reads the recorded run.**
-
-trace-gate is a small command-line check that reads the recorded run of an AI agent (its messages and tool calls) and compares it with a run that a person has already approved. We built it because a test suite checks the code of an agent, whereas the failures we care about appear in what the agent did during a run, such as calling a tool that the rules forbid. Given a rubric and a frozen baseline, trace-gate blocks any run that called a forbidden tool, scores the rest with fixed rules, keeps the sha256 fingerprint of the rubric beside the stored score, and returns exit 0 or 2, so that a CI job or an agent loop can stop a change that makes the agent worse.
-
-Agent evaluation: fail CI when a recorded agent run calls a forbidden tool or its score regresses against a reviewed baseline (exit 0 or 2).
+[How it works](#how-it-works) · [Exit codes](#what-each-result-means) · [Limits](#limits) · [More projects](https://homayoun-safarpour.github.io/#projects)
 
 ## Install
 
@@ -132,7 +126,7 @@ Add `--json` to `score` or `check` for machine-readable output.
 | `trace_gate.otel` | Reads one offline OpenInference OTLP JSON export (`trace-gate inspect-otel`) |
 | `trace_gate.cli` | The `score`, `freeze`, `check` and `inspect-otel` commands |
 
-Interview pack: [docs/INTERVIEW.md](docs/INTERVIEW.md), three questions and a two-minute demo. Gate order and baseline migration: [`docs/GATE_CONTRACT.md`](docs/GATE_CONTRACT.md). Input format: [`docs/PARSER_CONTRACT.md`](docs/PARSER_CONTRACT.md).
+[Two-minute trace walkthrough](docs/INTERVIEW.md). [Gate order and baseline migration](docs/GATE_CONTRACT.md) · [Input format](docs/PARSER_CONTRACT.md).
 
 ## Limits
 

@@ -21,11 +21,11 @@ def test_readme_spoken_h1_is_trace_gate():
     assert README.lstrip().startswith("# trace-gate\n")
 
 
-def test_readme_first_screen_matches_top100_craft():
+def test_readme_opens_with_a_reproducible_example():
     pip_at = README.find("pip install")
-    interview_at = README.find("Interview pack")
+    notes_at = README.find("docs/INTERVIEW.md")
     problem_at = README.find("## The problem")
-    assert 0 <= pip_at < interview_at
+    assert 0 <= pip_at < notes_at
     assert 0 <= pip_at < problem_at
     head = "\n".join(README.splitlines()[:25])
     assert "# trace-gate" in head
@@ -36,7 +36,7 @@ def test_readme_first_screen_matches_top100_craft():
     assert "forbidden_tools_used=['delete_order']" in head
     assert "tolerance does not apply" in head
     assert "That command exits 2." in head
-    assert "Interview pack" not in head
+    assert "docs/INTERVIEW.md" not in head
     assert chr(0x2014) not in README
     assert "verdict: PASS" not in head
 
