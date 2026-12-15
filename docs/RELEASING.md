@@ -46,6 +46,8 @@ uploads through PyPI trusted publishing (no stored password or token). The
 build is not byte-reproducible, so a local build has other checksums: the
 checksums of the published files are the ones in that workflow run and on PyPI.
 
+Version 0.2.0 was published to PyPI on 15 December 2026: https://pypi.org/project/agent-trace-gate/. The two steps below were done for it, except that the environment is not yet limited to tags matching `v*`. They are kept as a record.
+
 Before the first release, the owner:
 1. creates the environment `pypi` in the repository settings (Environments),
    with the owner as required reviewer, limited to tags matching `v*`;
