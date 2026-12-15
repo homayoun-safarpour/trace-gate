@@ -49,7 +49,7 @@ The step has two outputs, `verdict` and `exit-code`. Pin a release tag or a comm
 
 ## Install
 
-The package is not on PyPI yet. `pip install git+https://github.com/homayoun-safarpour/trace-gate` is the other way to install it. Its PyPI name will be `agent-trace-gate`, because PyPI counts `trace-gate` as the same name as an existing project. In Python code the package is imported as `trace_gate`. Version 0.2.0 changes are in [`docs/RELEASE_NOTES_0.2.0.md`](docs/RELEASE_NOTES_0.2.0.md).
+The package is on PyPI as `agent-trace-gate`: `python -m pip install agent-trace-gate` installs the `trace-gate` command without a clone. The name differs from the repository because PyPI counts `trace-gate` as the same name as an existing project. The example files used on this page are in the repository, which is why the steps above clone it. In Python code the package is imported as `trace_gate`. Version 0.2.0 changes are in [`docs/RELEASE_NOTES_0.2.0.md`](docs/RELEASE_NOTES_0.2.0.md).
 
 ## What each result means
 
